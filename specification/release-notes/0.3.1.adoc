@@ -1,0 +1,16 @@
+== Release v0.3.1 (2026-12-08)
+
+Built with agent-skills v0.10.0.
+
+v0.3.0 was tagged but not published: its release notes still carried the heading of an
+unreleased version. 0.3.1 publishes the changes of 0.3.0.
+
+=== Breaking Changes
+
+* The repository moved to the organisation the-finest-info, and the Go module path follows
+  it: `github.com/the-finest-info/spec-validator`. Install this and later versions with
+  `go install github.com/the-finest-info/spec-validator/cmd/spec-validator@v0.3.1`. Versions
+  up to 0.2.1 keep the old path `github.com/thst71/spec-validator`, which they declare; the
+  release archives are unaffected.
+* Building from source needs Go 1.24 or later (`go install` switches to it on its own unless
+  `GOTOOLCHAIN=local` is set).

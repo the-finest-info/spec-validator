@@ -23,9 +23,9 @@
 
 | Level | Tooling | Run one level |
 |---|---|---|
-| Unit | JUnit 5 + Mockito | `./gradlew test` |
-| Component | JUnit 5 + Mockito, one class or package with collaborators mocked | `./gradlew test --tests '<Pattern>'` |
-| Integration | JUnit 5 + Testcontainers, source set `src/integrationTest` | `./gradlew integrationTest` |
+| Unit | JUnit Jupiter + Mockito | `./gradlew test` |
+| Component | JUnit Jupiter + Mockito, one class or package with collaborators mocked | `./gradlew test --tests '<Pattern>'` |
+| Integration | JUnit Jupiter + Testcontainers, source set `src/integrationTest` | `./gradlew integrationTest` |
 | Blackbox | REST Assured (API), Selenium/Playwright-Java (UI), source set `src/e2eTest` | `./gradlew e2eTest` |
 
 - `integrationTest` and `e2eTest` are JVM test suites (`testing { suites { register<JvmTestSuite>("e2eTest") { … } } }`), each with its source set and a test task of the same name; `check` does not run them, but compiles, lints and format-checks their sources.
@@ -87,11 +87,11 @@ class RunAcceptanceTest {}
 Pull Request steps (job `check` of the pull request template):
 
 ```yaml
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: "21"
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v5
       - run: ./gradlew check
       # BDT only:
       - run: ./gradlew bdt
@@ -100,11 +100,11 @@ Pull Request steps (job `check` of the pull request template):
 Release Build steps (the version check is a block scalar: `version: ` in a plain scalar is not valid YAML):
 
 ```yaml
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: "21"
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v5
       - run: ./gradlew check
       - run: |
           test "$(./gradlew -q properties --property version | sed -n 's/^version: //p')" = "${{ needs.verify.outputs.version }}"

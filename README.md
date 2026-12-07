@@ -35,7 +35,7 @@ In projects using agent-skills, run it through the launcher `.agents/skills/spec
 ## Installation
 
 - Download an archive from the [releases](https://github.com/the-finest-info/spec-validator/releases) and check it against `checksums.txt`, or
-- `go install github.com/thst71/spec-validator/cmd/spec-validator@latest`.
+- `go install github.com/the-finest-info/spec-validator/cmd/spec-validator@latest`.
 
 macOS and Linux are the targets. Windows binaries are built; Windows is nice to have:
 
